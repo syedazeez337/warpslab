@@ -1,0 +1,75 @@
+{
+  "hardware_roofline": {
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "vram_gb": 85.03,
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "kernel": "4.19.0-gvisor",
+    "cpus": 32,
+    "cudart": "/usr/local/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12",
+    "host_ram_gb": 1374.39,
+    "dev_shm_free_gb": 1374.39,
+    "pcie_active": "5, 16",
+    "pinned_h2d_4GiB_GBps": 14.45,
+    "pageable_h2d_4GiB_GBps": 12.6,
+    "pinned_vs_pageable_ratio": 1.15,
+    "hbm3_d2d_4GiB_GBps": 1493.1,
+    "tmpfs_probe_4GiB": {
+      "madv_populate_read_ok": false,
+      "madv_populate_read_ms": 0.12,
+      "cudaHostRegister_ok": true,
+      "cudaHostRegister_flag": 8,
+      "cudaHostRegister_4GiB_ms": 97.77,
+      "cudaHostRegister_ms_per_GiB": 24.44,
+      "direct_tmpfs_dma_GBps": 14.38,
+      "pct_of_pinned_ceiling": 99.5
+    }
+  },
+  "qwen25_7b_real": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "arena_GB": 15.23,
+    "hf_from_pretrained_s": 34.5542,
+    "tokenspeed_default_s": 5.5946,
+    "futuretensor_4hop_s": 8.6082,
+    "sharded_state_pageable_s": 5.4123,
+    "warpslab_arena_disk_s": 2.0347,
+    "warpslab_disk_GBps": 7.49,
+    "warpslab_zerocopy_cold_reg_s": 4.9743,
+    "warpslab_zerocopy_prereg_s": 1.0566,
+    "warpslab_zerocopy_cold_to_logit_s": 1.0897,
+    "warpslab_zerocopy_GBps": 14.42,
+    "warpslab_zerocopy_pct_pcie": 99.8,
+    "speedup_vs_futuretensor": 8.15,
+    "speedup_vs_sharded_state": 5.12,
+    "speedup_vs_hf": 32.7,
+    "bit_exact_logits": true
+  },
+  "qwen3_30b_a3b_moe_real": {
+    "model_id": "Qwen/Qwen3-30B-A3B",
+    "total_ckpt_GB": 61.06,
+    "total_tensors": 18867,
+    "ep8_benchmark": {
+      "ep8_GB": 10.33,
+      "stock_unfiltered_s": 5.2874,
+      "warpslab_rawhf_s": 1.1718,
+      "warpslab_zerocopy_prereg_s": 0.7161,
+      "warpslab_zerocopy_GBps": 14.43,
+      "rawhf_vs_stock_speedup": 4.51,
+      "zerocopy_vs_stock_speedup": 7.38
+    },
+    "kimi_k31_44gb_scale_benchmark": {
+      "real_weights_GB": 44.1,
+      "sharded_state_pageable_s": 18.5586,
+      "sharded_state_GBps": 2.38,
+      "warpslab_pinned_ring_s": 4.276,
+      "warpslab_pinned_ring_GBps": 10.31,
+      "warpslab_zerocopy_cold_reg_only_s": 11.5811,
+      "warpslab_zerocopy_prereg_s": 3.0626,
+      "warpslab_zerocopy_GBps": 14.4,
+      "warpslab_zerocopy_pct_pcie": 99.7,
+      "sub_1s_weight_load_proven_on_real_h100": false,
+      "speedup_vs_sharded_pageable": 6.06,
+      "bit_exact_checksum": true
+    }
+  }
+}

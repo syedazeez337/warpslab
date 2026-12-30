@@ -1,0 +1,30 @@
+{
+  "gpu": "Tesla T4",
+  "kernel": "6.6.159+",
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "arena_GB": 3.441,
+  "pinned_GBps": 12.29,
+  "pageable_GBps": 4.74,
+  "pinned_vs_pageable": 2.59,
+  "default_safetensors_s": 1.1149,
+  "futuretensor_4hop_s": 3.7125,
+  "sharded_state_s": 1.0854,
+  "warpslab_disk_s": 1.4773,
+  "warpslab_disk_GBps": 2.33,
+  "warpslab_zerocopy_cold_reg_only_s": 0.5766,
+  "warpslab_zerocopy_prereg_s": 0.3186,
+  "warpslab_zerocopy_GBps": 10.8,
+  "warpslab_zerocopy_pct_pcie": 87.9,
+  "speedup_vs_futuretensor": 11.65,
+  "speedup_vs_sharded_state": 3.41,
+  "speedup_vs_default": 3.5,
+  "bit_exact_logits": true,
+  "linux_t4_roofline_extras": {
+    "tmpfs_1GiB_madv_populate_read_ok": true,
+    "tmpfs_1GiB_cudaHostRegisterReadOnly_ok": true,
+    "tmpfs_1GiB_cudaHostRegister_ms": 61.18,
+    "tmpfs_1GiB_direct_dma_GBps": 12.3,
+    "tmpfs_1GiB_pct_pinned": 100.0,
+    "cold_cudaMalloc_vs_premapped_2GiB_speedup": 1.003
+  }
+}

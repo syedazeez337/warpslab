@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warpslab"
+version = "0.1.0"
+description = "Zero-registration C++17 FastIO, monolithic GPU arena, and 1 TB/s bit-exact Triton BF16 GPU decompression for sub-second frontier LLM/MoE weight loading."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4.0",
+    "safetensors>=0.4.5",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+wirebreak = ["triton>=3.0.0"]
+charts = ["matplotlib>=3.8.0", "pillow>=10.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["warpslab*"]

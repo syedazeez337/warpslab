@@ -1,0 +1,178 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "checkpoint": {
+    "hf_bytes": 956301312,
+    "hf_tensors": 12368,
+    "rank0_bytes": 224395264,
+    "arena_bytes": 224395264,
+    "ep_size": 8
+  },
+  "roofline": {
+    "pinned_h2d_GBps": 12.543,
+    "pageable_h2d_GBps": 8.374,
+    "pinned_vs_pageable_ratio": 1.5,
+    "hbm_d2d_GBps": 78.45,
+    "warm_file_read_GBps": 7.61
+  },
+  "baseline_a_stock_safetensors": {
+    "allocate_ms": 3.31,
+    "read_copy_ms": 225.779,
+    "postprocess_ms": 4.402,
+    "total_load_ms": 235.987,
+    "first_forward_ms": 5.089,
+    "cold_to_first_logit_ms": 262.427
+  },
+  "baseline_b_futuretensor_faithful": {
+    "allocate_ms": 4.365,
+    "read_copy_ms": 885.085,
+    "postprocess_ms": 4.261,
+    "total_load_ms": 892.002,
+    "first_forward_ms": 5.408,
+    "cold_to_first_logit_ms": 903.017,
+    "coalesced_entries": 32.0
+  },
+  "baseline_c_sharded_state": {
+    "allocate_ms": 4.06,
+    "read_copy_ms": 101.109,
+    "postprocess_ms": 0.0,
+    "total_load_ms": 105.613,
+    "first_forward_ms": 4.773,
+    "cold_to_first_logit_ms": 110.056
+  },
+  "ours1_warpslab_rawhf": {
+    "allocate_ms": 1.699,
+    "read_copy_plus_overlapped_post_ms": 77.924,
+    "postprocess_added_ms": 0.0,
+    "total_load_ms": 81.684,
+    "first_forward_ms": 5.155,
+    "cold_to_first_logit_ms": 86.839
+  },
+  "ours2_warpslab_arena": {
+    "allocate_ms": 3.625,
+    "layer0_dispatch_ms": 10.208,
+    "total_load_ms": 48.935,
+    "postprocess_ms": 0.0,
+    "cold_to_first_logit_ms": 49.132
+  },
+  "ours3_warpslab_zerocopy_dma": {
+    "allocate_ms": 1.428,
+    "layer0_dispatch_ms": 1.799,
+    "total_load_ms": 19.825,
+    "postprocess_ms": 0.0,
+    "cold_to_first_logit_ms": 20.743
+  },
+  "speedups": {
+    "warpslab_rawhf_vs_futuretensor": 10.92,
+    "warpslab_arena_vs_futuretensor": 18.23,
+    "warpslab_arena_vs_sharded_state": 2.16,
+    "warpslab_zerocopy_vs_futuretensor": 44.99,
+    "warpslab_zerocopy_vs_stock_safetensors": 11.9,
+    "warpslab_zerocopy_vs_sharded_state": 5.33,
+    "warpslab_arena_effective_GBps": 4.59,
+    "warpslab_zerocopy_effective_GBps": 11.32,
+    "warpslab_zerocopy_pct_of_pinned_pcie": 90.2
+  },
+  "parity": {
+    "baseline_b_futuretensor": {
+      "weight_max_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "bit_exact": true
+    },
+    "baseline_c_sharded_state": {
+      "weight_max_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "bit_exact": true
+    },
+    "ours1_warpslab_rawhf": {
+      "weight_max_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "bit_exact": true
+    },
+    "ours2_warpslab_arena": {
+      "weight_max_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "bit_exact": true
+    },
+    "ours3_warpslab_zerocopy_dma": {
+      "weight_max_abs_err": 0.0,
+      "logit_max_abs_err": 0.0,
+      "bit_exact": true
+    }
+  },
+  "kimi_k31_calibrated": {
+    "kimi_k31_routed_GB": 1446.46,
+    "kimi_k31_shared_GB": 53.56,
+    "kimi_k31_total_GB": 1500.02,
+    "kimi_k31_routed_tensor_count": 494592,
+    "measured_local_warpslab_arena_eff_of_pinned": 0.366,
+    "measured_local_warpslab_zerocopy_eff_of_pinned": 0.902,
+    "measured_local_sharded_eff_of_pinned": 0.169,
+    "projections": [
+      {
+        "cluster": "B200/H200 PCIe Gen5 (EP=48, 12x4 or 6x8)",
+        "per_gpu_weight_GB": 44.06,
+        "routed_GB": 30.67,
+        "shared_GB": 13.39,
+        "futuretensor_reported_best_s": 12.9,
+        "periodic_labs_ref_load_s": 1.093,
+        "periodic_labs_ref_total_s": 1.893,
+        "warpslab_load_s": 0.872,
+        "warpslab_cold_start_s": 0.972,
+        "warpslab_ttff_layer0_s": 0.119,
+        "sub_1s_achieved": true
+      },
+      {
+        "cluster": "GB300 NVLink-C2C Warm RAM (EP=48, 12x4)",
+        "per_gpu_weight_GB": 44.06,
+        "routed_GB": 30.67,
+        "shared_GB": 13.39,
+        "futuretensor_reported_best_s": 12.9,
+        "periodic_labs_ref_load_s": 0.34,
+        "periodic_labs_ref_total_s": 1.14,
+        "warpslab_load_s": 0.271,
+        "warpslab_cold_start_s": 0.371,
+        "warpslab_ttff_layer0_s": 0.106,
+        "sub_1s_achieved": true
+      },
+      {
+        "cluster": "GB300 NVLink-C2C Warm RAM (EP=32, 8x4)",
+        "per_gpu_weight_GB": 58.59,
+        "routed_GB": 45.2,
+        "shared_GB": 13.39,
+        "futuretensor_reported_best_s": 12.9,
+        "periodic_labs_ref_load_s": 0.452,
+        "periodic_labs_ref_total_s": 1.252,
+        "warpslab_load_s": 0.361,
+        "warpslab_cold_start_s": 0.461,
+        "warpslab_ttff_layer0_s": 0.108,
+        "sub_1s_achieved": true
+      },
+      {
+        "cluster": "GB300 NVLink-C2C Warm RAM (EP=16, 4x4)",
+        "per_gpu_weight_GB": 103.79,
+        "routed_GB": 90.4,
+        "shared_GB": 13.39,
+        "futuretensor_reported_best_s": 12.9,
+        "periodic_labs_ref_load_s": 0.801,
+        "periodic_labs_ref_total_s": 1.601,
+        "warpslab_load_s": 0.639,
+        "warpslab_cold_start_s": 0.739,
+        "warpslab_ttff_layer0_s": 0.114,
+        "sub_1s_achieved": true
+      },
+      {
+        "cluster": "GB300 NVLink-C2C Warm RAM (EP=8,  2x4)",
+        "per_gpu_weight_GB": 187.5,
+        "routed_GB": 180.81,
+        "shared_GB": 6.7,
+        "futuretensor_reported_best_s": 12.9,
+        "periodic_labs_ref_load_s": 1.447,
+        "periodic_labs_ref_total_s": 2.247,
+        "warpslab_load_s": 1.154,
+        "warpslab_cold_start_s": 1.254,
+        "warpslab_ttff_layer0_s": 0.125,
+        "sub_1s_achieved": false
+      }
+    ]
+  }
+}

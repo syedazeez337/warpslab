@@ -1,0 +1,60 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "pcie": "5, 16",
+    "kernel": "4.19.0-gvisor",
+    "cpus": 32,
+    "pinned_h2d_GBps": 14.25,
+    "pageable_h2d_GBps": 12.46,
+    "pinned_vs_pageable": 1.14
+  },
+  "ring_init_ms": 40.62,
+  "real_qwen25_7b_entropy_audit": {
+    "layer": "Qwen2.5-7B model.layers.14.mlp.gate_proj [18944, 3584]",
+    "bf16_exp_bits": 2.589,
+    "bf16_total_bits": 10.589,
+    "bf16_shannon_ratio": 1.511,
+    "fp8_e4m3_bits": 6.52,
+    "fp8_shannon_ratio": 1.227,
+    "mxfp4_e8m0_scale_bits": 0.888,
+    "mxfp4_e8m0_scale_savings_pct": 88.9,
+    "mxfp4_e2m1_16sym_bits": 3.916,
+    "mxfp4_e2m1_15sym_numexact_bits": 3.823,
+    "mxfp4_combined_raw_bits_per_w": 4.25,
+    "mxfp4_combined_shannon_bits_per_w": 3.851,
+    "mxfp4_combined_ratio": 1.104
+  },
+  "qwen25_7b_full_yes_benchmark": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "raw_GB": 15.23,
+    "wirebreak_GB": 11.44,
+    "wirebreak_ratio": 1.331,
+    "triton_decomp_GBps": 991.5,
+    "sharded_state_pageable_s": 8.0238,
+    "cpp_fastio_0reg_nt_mmap_s": 1.618,
+    "cpp_fastio_0reg_nt_GBps": 9.41,
+    "cpp_fastio_0reg_nt_pct_pcie": 66.1,
+    "cpp_fastio_0reg_pread_s": 1.3852,
+    "cpp_fastio_0reg_pread_GBps": 11.0,
+    "wirebreak_0reg_cpp_s": 3.6194,
+    "wirebreak_0reg_eff_GBps": 4.21,
+    "wirebreak_0reg_pct_pcie": 29.5,
+    "wirebreak_zerocopy_s": 0.8697,
+    "wirebreak_zerocopy_eff_GBps": 17.51,
+    "wirebreak_zerocopy_pct_pcie": 122.9,
+    "broke_past_100pct_physical_pcie": true,
+    "bit_exact_logits": true
+  },
+  "k31_44gb_0reg_benchmark": {
+    "size_GB": 44.1,
+    "cpp_fastio_0reg_nt_mmap_s": 14.0627,
+    "cpp_fastio_0reg_nt_GBps": 3.14,
+    "cpp_fastio_0reg_nt_pct_pcie": 22.0,
+    "cpp_fastio_0reg_pread_s": 3.311,
+    "cpp_fastio_0reg_pread_GBps": 13.32,
+    "cpp_fastio_0reg_pread_pct_pcie": 93.5,
+    "sub_1s_0reg_cold_start_proven": false,
+    "numa_local_55_56GBps_projected_0reg_s": 3.606,
+    "numa_local_55_56GBps_projected_wirebreak_bf16_s": 2.691
+  }
+}
